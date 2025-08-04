@@ -1,0 +1,46 @@
+<% layout('layout') %>
+<h1>Edit Order</h1>
+<form action="/orders/<%= order.id %>?_method=PUT" method="POST" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Customer</label>
+    <select name="CustomerId" class="form-select" required>
+      <% customers.forEach(c => { %>
+        <option value="<%= c.id %>" <%= c.id === order.CustomerId ? 'selected' : '' %>>
+          <%= c.firstName %> <%= c.lastName %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Size</label>
+    <select name="size" class="form-select" required>
+      <option <%= order.size === 'S' ? 'selected' : '' %>>S</option>
+      <option <%= order.size === 'M' ? 'selected' : '' %>>M</option>
+      <option <%= order.size === 'L' ? 'selected' : '' %>>L</option>
+      <option <%= order.size === 'XL' ? 'selected' : '' %>>XL</option>
+    </select>
+  </div>
+  <div class="col-md-12">
+    <label class="form-label">Toppings</label>
+    <input type="text" name="toppings" value="<%= order.toppings %>" class="form-control">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control"><%= order.notes %></textarea>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Total ($)</label>
+    <input type="number" step="0.01" name="total" value="<%= order.total %>" class="form-control">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option <%= order.status === 'New' ? 'selected' : '' %>>New</option>
+      <option <%= order.status === 'Processing' ? 'selected' : '' %>>Processing</option>
+      <option <%= order.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-warning">Update Order</button>
+  </div>
+</form>

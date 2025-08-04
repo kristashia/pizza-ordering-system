@@ -1,0 +1,41 @@
+<% layout('layout') %>
+<h1>Create New Order</h1>
+<form action="/orders" method="POST" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Customer</label>
+    <select name="CustomerId" class="form-select" required>
+      <% customers.forEach(c => { %>
+        <option value="<%= c.id %>"><%= c.firstName %> <%= c.lastName %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Size</label>
+    <select name="size" class="form-select" required>
+      <option>S</option><option>M</option><option>L</option><option>XL</option>
+    </select>
+  </div>
+  <div class="col-md-12">
+    <label class="form-label">Toppings (comma separated)</label>
+    <input type="text" name="toppings" class="form-control">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Notes</label>
+    <textarea name="notes" class="form-control"></textarea>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Total ($)</label>
+    <input type="number" step="0.01" name="total" class="form-control" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option>New</option>
+      <option>Processing</option>
+      <option>Completed</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Place Order</button>
+  </div>
+</form>

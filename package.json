@@ -1,0 +1,23 @@
+{
+  "name": "pizza-ordering-system",
+  "version": "1.0.0",
+  "description": "Pizza ordering application using Express and Sequelize",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset-db": "node reset-db.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "Kristashia",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-handlebars": "^8.0.1",
+    "multer": "^1.4.5-lts.2",
+    "sequelize": "^6.37.6",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
